@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>INSTI 2 SOGIE Quiz Reviewer</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #333;
+      line-height: 1.6;
+    }
+    .quiz-container {
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 2rem;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    }
+    .start-screen, .result-screen {
+      text-align: center;
+      padding: 3rem 2rem;
+    }
+    .question-block {
+      margin-bottom: 2rem;
+      padding: 1.5rem;
+      background: #f8fafc;
+      border-radius: 12px;
+      border-left: 5px solid #4361ee;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      transition: all 0.3s ease;
+    }
+    .question-block:hover {
+      transform: translateX(5px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+    .question-number {
+      font-weight: bold;
+      color: #4361ee;
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+    }
+    .question-text {
+      font-size: 1.15rem;
+      margin-bottom: 1.2rem;
+      color: #2b2d42;
+    }
+    .form-check {
+      margin-bottom: 0.8rem;
+      padding-left: 2.5rem;
+    }
+    .form-check-input {
+      transform: scale(1.2);
+    }
+    .form-check-label {
+      font-size: 1.05rem;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+    .form-check:hover .form-check-label {
+      color: #4361ee;
+    }
+    .explanation {
+      background: #e7f3ff;
+      border-left: 5px solid #4361ee;
+      padding: 1rem 1.2rem;
+      margin-top: 1rem;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+    .explanation strong {
+      color: #2b2d42;
+    }
+    .correct { 
+      color: #2ecc71; 
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+    .wrong { 
+      color: #e74c3c; 
+      text-decoration: line-through;
+      font-size: 1.05rem;
+    }
+    .highlight-correct { 
+      background-color: #d5f4e6; 
+      padding: 0.3rem 0.8rem;
+      border-radius: 6px;
+      font-weight: 600;
+      color: #27ae60;
+    }
+    .highlight-wrong { 
+      background-color: #fadbd8; 
+      padding: 0.3rem 0.8rem;
+      border-radius: 6px;
+      font-weight: 600;
+      color: #c0392b;
+    }
+    .btn-primary {
+      background: linear-gradient(to right, #4361ee, #3a0ca3);
+      border: none;
+      padding: 0.8rem 2rem;
+      font-size: 1.15rem;
+      border-radius: 50px;
+      box-shadow: 0 4px 15px rgba(67, 97, 238, 0.4);
+      transition: all 0.3s ease;
+    }
+    .btn-primary:hover {
+      background: linear-gradient(to right, #3a0ca3, #4361ee);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(67, 97, 238, 0.6);
+    }
+    .btn-success {
+      background: linear-gradient(to right, #2ecc71, #27ae60);
+      border: none;
+      padding: 0.8rem 2rem;
+      font-size: 1.15rem;
+      border-radius: 50px;
+      box-shadow: 0 4px 15px rgba(46, 204, 113, 0.4);
+      transition: all 0.3s ease;
+    }
+    .btn-success:hover {
+      background: linear-gradient(to right, #27ae60, #2ecc71);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(46, 204, 113, 0.6);
+    }
+    .btn-outline-primary {
+      border: 2px solid #4361ee;
+      color: #4361ee;
+      padding: 0.8rem 2rem;
+      font-size: 1.1rem;
+      border-radius: 50px;
+      transition: all 0.3s ease;
+    }
+    .btn-outline-primary:hover {
+      background: #4361ee;
+      color: white;
+      transform: translateY(-2px);
+    }
+    h1 {
+      color: #2b2d42;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+    .subtitle {
+      color: #6c757d;
+      font-size: 1.2rem;
+      margin-bottom: 2rem;
+    }
+    .progress {
+      height: 10px;
+      margin-bottom: 2rem;
+      border-radius: 10px;
+      background: #e9ecef;
+    }
+    .progress-bar {
+      background: linear-gradient(to right, #4361ee, #3a0ca3);
+      border-radius: 10px;
+    }
+    .score-display {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #4361ee;
+      margin: 1.5rem 0;
+    }
+    .perfect-score {
+      color: #2ecc71;
+    }
+    .good-score {
+      color: #f39c12;
+    }
+    .needs-improvement {
+      color: #e74c3c;
+    }
+    .module-badge {
+      display: inline-block;
+      background: linear-gradient(to right, #4cc9f0, #4361ee);
+      color: white;
+      padding: 0.4rem 1rem;
+      border-radius: 20px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+    @media (max-width: 768px) {
+      .quiz-container {
+        padding: 1.5rem;
+        margin: 1rem;
+      }
+      .question-text {
+        font-size: 1rem;
+      }
+      .form-check-label {
+        font-size: 0.95rem;
+      }
+      h1 {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Start Screen -->
+  <div id="startScreen" class="start-screen">
+    <div class="module-badge">Modules 4 & 5 Review</div>
+    <h1>INSTI 2 SOGIE Quiz</h1>
+    <p class="subtitle">40 Questions on SOGIE Concepts, LGBTQ+ Rights, and Philippine Context</p>
+    <div class="alert alert-info">
+      <strong>💡 Tip:</strong> After submitting, you'll see elaborative explanations for every answer to help you learn!
+    </div>
+    <button id="startBtn" class="btn btn-primary btn-lg mt-3 px-5">Start Quiz</button>
+    <div class="mt-4 text-muted small">
+      <p>Based on INSTI 2 Modules 4 & 5: SOGIE in Philippine Context & LGBTQ+ Rights</p>
+    </div>
+  </div>
+
+  <!-- Quiz Form (Hidden Initially) -->
+  <div id="quizForm" class="quiz-container d-none">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h3 class="mb-0">SOGIE Quiz Reviewer</h3>
+      <span id="questionCounter" class="badge bg-primary rounded-pill">1/40</span>
+    </div>
+    <div class="progress">
+      <div class="progress-bar" role="progressbar" style="width: 0%" id="progressBar"></div>
+    </div>
+    <form id="quiz">
+      <!-- Questions will be injected here by JS -->
+    </form>
+    <div class="text-center mt-4">
+      <button type="button" id="submitBtn" class="btn btn-success btn-lg px-5">Submit Answers</button>
+    </div>
+  </div>
+
+  <!-- Results Screen -->
+  <div id="resultScreen" class="result-screen d-none">
+    <h2 class="mb-3">Quiz Results</h2>
+    <div id="scoreBadge" class="score-display mb-4">You scored 0/40</div>
+    <div id="scoreMessage" class="alert mb-4"></div>
+    <div class="mb-4">
+      <strong>Review your answers below:</strong>
+    </div>
+    <div id="resultsDetail"></div>
+    <button id="restartBtn" class="btn btn-outline-primary mt-4 px-5">Take Quiz Again</button>
+  </div>
+</div>
+
+<!-- Bootstrap + JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// ======================
+// QUESTION DATA (40 items)
+// Based strictly on INSTI 2 Modules 4 & 5
+// ======================
+
+const questions = [
+  // SOGIE Concepts & Definitions (Q1–10)
+  { 
+    q: "What does the 'I' in SOGIE stand for?", 
+    choices: ["Individuality", "Identity", "Gender Identity", "Inclusion"],
+    answer: 2,
+    explanation: "Why is 'Identity' the correct answer? Because SOGIE stands for Sexual Orientation, Gender Identity, and Expression. Gender Identity refers to a person's internal sense of being male, female, both, or neither—it's about how you see yourself inside, not what others see on the outside."
+  },
+  { 
+    q: "Gender identity refers to:", 
+    choices: [
+      "Who you are attracted to",
+      "Your biological sex at birth",
+      "Your internal sense of being male, female, both, or neither",
+      "How you dress and act in public"
+    ],
+    answer: 2,
+    explanation: "Why is this the definition of gender identity? Because it's about your inner self-concept—not your body or who you love. A person might be assigned male at birth but identify as female inside, or feel they are both/neither. This internal sense is separate from sexual orientation."
+  },
+  { 
+    q: "Biological sex is determined by:", 
+    choices: [
+      "Personal feelings and culture",
+      "Chromosomes, hormones, and anatomy",
+      "Social expectations and roles",
+      "Clothing and behavior choices"
+    ],
+    answer: 1,
+    explanation: "Why are chromosomes, hormones, and anatomy the basis of biological sex? Because these are physical characteristics present at birth—XX or XY chromosomes, estrogen or testosterone levels, and reproductive organs. Unlike gender identity, biological sex is assigned by doctors based on observable physical traits."
+  },
+  { 
+    q: "Gender expression answers the question:", 
+    choices: [
+      "\"Who am I attracted to?\"",
+      "\"What was I assigned at birth?\"",
+      "\"How do I present myself to the world?\"",
+      "\"How do I see myself inside?\""
+    ],
+    answer: 2,
+    explanation: "Why does gender expression focus on presentation? Because it's how you communicate your gender to others through behavior, clothing, hairstyle, voice, and mannerisms. Someone might identify as male inside but express themselves in ways society sees as feminine—and that's completely valid."
+  },
+  { 
+    q: "Sexual orientation refers to:", 
+    choices: [
+      "How you dress and act",
+      "Your internal sense of gender",
+      "Emotional or sexual attraction to others",
+      "Your biological characteristics"
+    ],
+    answer: 2,
+    explanation: "Why is sexual orientation about attraction? Because it describes who you are emotionally or sexually drawn to—opposite sex (heterosexual), same sex (homosexual), or both (bisexual). It's separate from gender identity; a transgender person can be straight, gay, lesbian, or bisexual."
+  },
+  { 
+    q: "Which statement about SOGIE is TRUE?", 
+    choices: [
+      "Only LGBTQ+ people have a SOGIE",
+      "SOGIE is a choice that people make as adults",
+      "Everyone has a SOGIE—including heterosexual and cisgender people",
+      "SOGIE only applies to people in Western countries"
+    ],
+    answer: 2,
+    explanation: "Why does everyone have a SOGIE? Because it's a framework for understanding human diversity—not just for LGBTQ+ people. Heterosexual people have a sexual orientation (straight), cisgender people have a gender identity (matches birth sex), and everyone expresses gender somehow. SOGIE helps us see that diversity is natural."
+  },
+  { 
+    q: "The Genderbread Person is a tool used to explain:", 
+    choices: [
+      "How to change your legal documents",
+      "The differences between identity, orientation, expression, and sex",
+      "The history of LGBTQ+ rights in Asia",
+      "How to be a good ally"
+    ],
+    answer: 1,
+    explanation: "Why was the Genderbread Person created? Because it visually separates four concepts that people often confuse: brain (identity), heart (orientation), appearance (expression), and body (sex). This helps us understand that these aspects can vary independently in each person."
+  },
+  { 
+    q: "Which is NOT part of SOGIE?", 
+    choices: [
+      "Sexual orientation",
+      "Gender identity",
+      "Gender expression",
+      "Religious belief"
+    ],
+    answer: 3,
+    explanation: "Why isn't religious belief part of SOGIE? Because SOGIE specifically covers Sexual Orientation, Gender Identity, and Expression—three aspects of how we experience gender and attraction. Religion is important but separate; it's about spiritual beliefs, not inherent aspects of who we are."
+  },
+  { 
+    q: "A transgender person's gender identity:", 
+    choices: [
+      "Always matches their biological sex",
+      "May differ from their biological sex assigned at birth",
+      "Determines who they are attracted to",
+      "Changes every few months"
+    ],
+    answer: 1,
+    explanation: "Why might a transgender person's identity differ from their birth sex? Because gender identity is internal—it's how you see yourself, not what doctors assigned based on anatomy. A transgender woman was assigned male at birth but identifies as female inside. Her sexual orientation (who she loves) is separate from this."
+  },
+  { 
+    q: "In the Philippines, terms like 'bakla' and 'tomboy' are often:", 
+    choices: [
+      "Celebrated equally with Western LGBTQ+ terms",
+      "Shaped more by social labels than full recognition of LGBTQ+ rights",
+      "Used only in precolonial times",
+      "Required by law for official documents"
+    ],
+    answer: 1,
+    explanation: "Why are these terms shaped by social labels? Because 'bakla' and 'tomboy' carry meanings from religion, stereotypes, and occupational roles—not full understanding of gender identity. While commonly used, they don't always reflect the complex realities of LGBTQ+ Filipinos or grant them equal rights."
+  },
+
+  // Philippine History & Culture (Q11–20)
+  { 
+    q: "Before Spanish colonization, spiritual leaders called Babaylans were:", 
+    choices: [
+      "Only men who dressed as women",
+      "Respected community figures, including men who dressed as women",
+      "Banned by precolonial rulers",
+      "Only found in Muslim regions"
+    ],
+    answer: 1,
+    explanation: "Why were Babaylans respected? Because they held important spiritual roles in precolonial Filipino society—most were women, but some were men who dressed as women. They were valued for their wisdom and connection to the divine, showing that gender diversity was accepted before colonization."
+  },
+  { 
+    q: "Spanish colonization introduced:", 
+    choices: [
+      "Full acceptance of diverse gender expressions",
+      "Patriarchal values that stigmatized bakla and tomboy identities",
+      "Legal protection for LGBTQ+ people",
+      "The first Pride March in Asia"
+    ],
+    answer: 1,
+    explanation: "Why did Spanish rule stigmatize gender diversity? Because colonizers brought Catholicism and strict male/female roles that saw masculinity as superior. Effeminate men (bakla) and masculine women (tomboy) were labeled as deviant, replacing indigenous acceptance with shame and discrimination."
+  },
+  { 
+    q: "The first Pride March in the Philippines (and Asia) was held in:", 
+    choices: [
+      "1972 in Manila",
+      "1994 in Quezon City",
+      "2000 in Cebu",
+      "1986 in Davao"
+    ],
+    answer: 1,
+    explanation: "Why is 1994 significant? Because that's when the Metropolitan Community Church (MCC) and PROGAY Philippines organized the first Pride March in Quezon City—making the Philippines the first Asian country to hold such an event. This marked a milestone in LGBTQ+ visibility and rights advocacy."
+  },
+  { 
+    q: "In the 1980s, MAKIBAKA linked LGBT concerns with:", 
+    choices: [
+      "Only religious freedom",
+      "Women's rights and national liberation movements",
+      "Business entrepreneurship",
+      "Overseas employment"
+    ],
+    answer: 1,
+    explanation: "Why did MAKIBAKA connect these issues? Because Malayang Kilusan ng Bagong Kababaihan saw that gender and sexuality oppression were tied to broader struggles—women's rights and national freedom from dictatorship. This showed that LGBTQ+ rights are part of larger social justice movements."
+  },
+  { 
+    q: "The case of Jennifer Laude exposed LGBTQ+ Filipinos to:", 
+    choices: [
+      "Full legal protection",
+      "Homophobia, transphobia, and violence",
+      "Immediate passage of the SOGIE Bill",
+      "Global tourism opportunities"
+    ],
+    answer: 1,
+    explanation: "Why was Jennifer Laude's case significant? Because her murder highlighted the deadly reality of transphobia and violence against LGBTQ+ Filipinos. It showed how hate crimes go unpunished and why legal protection is urgently needed—making her case a rallying point for justice."
+  },
+  { 
+    q: "Globalization introduced Western SOGIE concepts mainly to:", 
+    choices: [
+      "Rural farming communities",
+      "Urban and middle-class populations",
+      "Only government officials",
+      "Indigenous tribes exclusively"
+    ],
+    answer: 1,
+    explanation: "Why did these ideas spread in cities first? Because urban and middle-class Filipinos had more access to global media, education, and internet—where Western SOGIE terminology circulated. Meanwhile, marginalized LGBTQ+ individuals in rural areas often struggled to define their identity without these resources."
+  },
+  { 
+    q: "Many LGBTQ+ Filipinos in marginalized sectors:", 
+    choices: [
+      "Easily access legal name changes",
+      "Struggle to define their identity and face social invisibility",
+      "Receive full government support",
+      "Are always accepted by families"
+    ],
+    answer: 1,
+    explanation: "Why do marginalized LGBTQ+ Filipinos face invisibility? Because poverty, lack of education, and geographic isolation limit their access to information and support. Without resources to understand or express their identity, they remain unrecognized and vulnerable to discrimination."
+  },
+  { 
+    q: "The Communist Party of the Philippines recognized gender self-determination in:", 
+    choices: ["1975", "1992", "2005", "2010"],
+    answer: 1,
+    explanation: "Why is 1992 important? Because that's when the CPP formally recognized the right to choose one's gender—showing that even revolutionary movements acknowledged gender diversity. This was a progressive step during a time when mainstream society still stigmatized LGBTQ+ identities."
+  },
+  { 
+    q: "Precolonial Filipino society viewed gender-diverse spiritual leaders as:", 
+    choices: [
+      "Criminals to be punished",
+      "Respected members of the community",
+      "Foreign imports",
+      "Only comic entertainers"
+    ],
+    answer: 1,
+    explanation: "Why were they respected? Because indigenous Filipino cultures saw spiritual leaders (including gender-diverse Babaylans) as bridges to the divine. Their roles were honored, not mocked—showing that acceptance of gender diversity existed in the Philippines long before colonization."
+  },
+  { 
+    q: "Spanish colonizers replaced indigenous gender views with:", 
+    choices: [
+      "Full gender equality",
+      "Strict biological definitions of male vs. female",
+      "Legal same-sex marriage",
+      "Gender-neutral pronouns"
+    ],
+    answer: 1,
+    explanation: "Why did colonizers enforce rigid gender binaries? Because Spanish Catholic doctrine taught that there were only two sexes—male and female—and any deviation was sinful. This erased indigenous understanding of gender diversity and imposed shame on those who didn't fit the binary."
+  },
+
+  // Rights, Laws & Discrimination (Q21–30)
+  { 
+    q: "The Philippines is often seen as LGBT-friendly in Asia, but:", 
+    choices: [
+      "Same-sex marriage is legal nationwide",
+      "There is no national law protecting LGBTQ+ people from discrimination",
+      "All cities have identical anti-discrimination laws",
+      "Trans people can easily change birth certificates"
+    ],
+    answer: 1,
+    explanation: "Why is there still no protection despite the friendly image? Because cultural tolerance doesn't equal legal rights. While Filipinos may be accepting personally, there's still no national SOGIE Equality Bill—leaving LGBTQ+ people vulnerable to discrimination in employment, education, and healthcare."
+  },
+  { 
+    q: "The SOGIE Equality Bill aims to prohibit discrimination in:", 
+    choices: [
+      "Only religious institutions",
+      "Employment, education, healthcare, and public services",
+      "Only online spaces",
+      "Only government offices"
+    ],
+    answer: 1,
+    explanation: "Why does the bill cover these areas? Because discrimination happens everywhere—people lose jobs, get denied education, face bias in hospitals, and are refused service in businesses. The bill seeks to protect LGBTQ+ Filipinos in all these spaces where their rights are violated."
+  },
+  { 
+    q: "Local Anti-Discrimination Ordinances (ADOs) exist in cities like:", 
+    choices: [
+      "Only Manila",
+      "Quezon City, Cebu City, Davao City, and others",
+      "Every barangay nationwide",
+      "Only tourist destinations"
+    ],
+    answer: 1,
+    explanation: "Why do only some cities have ADOs? Because while waiting for national law, progressive local governments passed their own ordinances. Cities like Quezon City, Cebu, Davao, Iloilo, and Baguio created local protections—but this means LGBTQ+ rights depend on where you live, which is unfair."
+  },
+  { 
+    q: "RA 11313 (Safe Spaces Act / 'Bawal Bastos Law') protects people from:", 
+    choices: [
+      "Only physical assault in homes",
+      "Gender-based harassment in public spaces, online, and workplaces",
+      "Only religious discrimination",
+      "Only employment termination"
+    ],
+    answer: 1,
+    explanation: "Why is this law important for LGBTQ+ people? Because it covers street harassment, cyberstalking, homophobic slurs, and workplace bullying—common forms of abuse that LGBTQ+ individuals face daily. While not SOGIE-specific, it provides legal recourse against gender-based violence."
+  },
+  { 
+    q: "A common myth about SOGIE is:", 
+    choices: [
+      "\"Everyone has a SOGIE\"",
+      "\"Being LGBTQ+ is a choice\"",
+      "\"Discrimination harms mental health\"",
+      "\"Allies can make a difference\""
+    ],
+    answer: 1,
+    explanation: "Why is 'being LGBTQ+ is a choice' a myth? Because sexual orientation and gender identity are deeply rooted aspects of who we are—not decisions we make. Research shows these traits develop early and can't be changed by willpower, therapy, or religion. Calling it a 'choice' invalidates real experiences."
+  },
+  { 
+    q: "Hate crimes against LGBTQ+ Filipinos often go unreported because of:", 
+    choices: [
+      "Perfect police response",
+      "Fear of stigma or lack of legal support",
+      "Mandatory reporting laws",
+      "Immediate justice in courts"
+    ],
+    answer: 1,
+    explanation: "Why don't victims report hate crimes? Because they fear being blamed, shamed, or not taken seriously by authorities. Without specific laws protecting LGBTQ+ people, police may dismiss cases or even join in the discrimination—leaving victims with no safe way to seek justice."
+  },
+  { 
+    q: "DepEd Order No. 32, s. 2017 promotes:", 
+    choices: [
+      "Only religious education",
+      "Gender-responsive, inclusive education free from stereotypes",
+      "Separation of LGBTQ+ students",
+      "Mandatory uniform policies"
+    ],
+    answer: 1,
+    explanation: "Why is this policy significant? Because it aims to eliminate gender-based violence and bias in schools—creating safer learning environments for all students, including LGBTQ+ youth. It promotes teaching materials free from stereotypes and encourages respect for diversity from a young age."
+  },
+  { 
+    q: "Changing legal name/sex markers on birth certificates in the PH is currently:", 
+    choices: [
+      "Automatic at age 18",
+      "Very difficult and legally complex",
+      "Done through a simple online form",
+      "Required for all citizens"
+    ],
+    answer: 1,
+    explanation: "Why is legal gender recognition so hard? Because Philippine law requires expensive court petitions, medical certifications, and lengthy processes—making it nearly impossible for most transgender Filipinos. This forces them to use IDs that don't match their identity, leading to daily discrimination."
+  },
+  { 
+    q: "Workplace diversity policies in multinational PH companies often include:", 
+    choices: [
+      "Only salary increases",
+      "Non-discrimination hiring and sensitivity training",
+      "Mandatory religious activities",
+      "Only dress code changes"
+    ],
+    answer: 1,
+    explanation: "Why do companies adopt these policies? Because global standards and employee demands push for inclusive workplaces. Non-discrimination hiring ensures LGBTQ+ people aren't rejected for jobs, while sensitivity training helps coworkers understand and respect diversity—benefiting everyone."
+  },
+  { 
+    q: "Intersectionality means that discrimination is shaped by:", 
+    choices: [
+      "Only SOGIE",
+      "Multiple factors like class, disability, ethnicity, and age",
+      "Only religious belief",
+      "Only geographic location"
+    ],
+    answer: 1,
+    explanation: "Why is intersectionality important? Because a person's experience isn't shaped by just one identity. A poor, indigenous, disabled trans woman faces layered discrimination—not just from being trans, but from poverty, ethnicity, and disability too. Understanding this helps create more inclusive solutions."
+  },
+
+  // Values, Ethics & Allyship (Q31–40)
+  { 
+    q: "Family acceptance of LGBTQ+ members leads to:", 
+    choices: [
+      "Higher risk of homelessness",
+      "Better mental health and life success",
+      "Automatic legal protection",
+      "Immediate wealth"
+    ],
+    answer: 1,
+    explanation: "Why does family acceptance matter so much? Because the family is the primary support system in Filipino culture. When LGBTQ+ youth are accepted, they develop confidence, avoid depression, and succeed in life. Rejection, on the other hand, often leads to running away, homelessness, or mental health struggles."
+  },
+  { 
+    q: "Family rejection of LGBTQ+ members can lead to:", 
+    choices: [
+      "Stronger religious faith",
+      "Homelessness, running away, or mental health struggles",
+      "Faster career advancement",
+      "Mandatory government aid"
+    ],
+    answer: 1,
+    explanation: "Why is rejection so harmful? Because Filipino families are central to identity and survival. When rejected, LGBTQ+ youth often lose emotional and financial support—forcing them to leave home, face poverty, or develop anxiety and depression. This shows why family education is crucial."
+  },
+  { 
+    q: "An effective ally should:", 
+    choices: [
+      "Speak over LGBTQ+ people",
+      "Listen, challenge discriminatory jokes, and respect pronouns",
+      "Only post on social media",
+      "Avoid all conversations about SOGIE"
+    ],
+    answer: 1,
+    explanation: "Why are these actions important for allies? Because listening shows respect, challenging jokes creates safer spaces, and using correct pronouns affirms identity. Allies don't need to be perfect—they just need to act with genuine care and willingness to learn from LGBTQ+ experiences."
+  },
+  { 
+    q: "Past media portrayals of LGBTQ+ Filipinos often showed them as:", 
+    choices: [
+      "Serious leaders and heroes",
+      "Comic relief or tragic figures",
+      "Always wealthy business owners",
+      "Government officials"
+    ],
+    answer: 1,
+    explanation: "Why were these portrayals harmful? Because showing LGBTQ+ characters only as jokes or victims reinforced stereotypes—that they're not serious, capable, or deserving of dignity. This shaped public perception and made it harder for real LGBTQ+ people to be taken seriously in society."
+  },
+  { 
+    q: "Present media representation includes more:", 
+    choices: [
+      "Only negative stereotypes",
+      "Diverse, realistic portrayals in BL/GL series and social media",
+      "Complete silence on LGBTQ+ topics",
+      "Only foreign characters"
+    ],
+    answer: 1,
+    explanation: "Why is current representation improving? Because Filipino creators now tell authentic LGBTQ+ stories—like BL/GL series showing genuine relationships, or social media influencers sharing real experiences. While stereotypes still exist, there's growing space for diverse, humanizing portrayals."
+  },
+  { 
+    q: "LGBTQ+ individuals often face healthcare barriers such as:", 
+    choices: [
+      "Too many free clinics",
+      "Judgment from staff and lack of trans-inclusive care",
+      "Automatic hormone therapy access",
+      "Mandatory counseling for all patients"
+    ],
+    answer: 1,
+    explanation: "Why is healthcare access difficult? Because many medical professionals lack training on LGBTQ+ needs—leading to judgment, misdiagnosis, or refusal of care. Transgender people especially struggle to find doctors who understand hormone therapy or gender-affirming procedures."
+  },
+  { 
+    q: "The principle of inclusion means creating environments where everyone feels:", 
+    choices: [
+      "Only tolerated",
+      "Safe, respected, and valued",
+      "Required to hide their identity",
+      "Separate from others"
+    ],
+    answer: 1,
+    explanation: "Why is inclusion more than tolerance? Because tolerance means 'I accept you despite differences,' while inclusion means 'You belong here and your differences enrich us.' Inclusion actively creates spaces where LGBTQ+ people can be their full selves without fear or hiding."
+  },
+  { 
+    q: "Mental health impacts of SOGIE-based discrimination include:", 
+    choices: [
+      "Increased confidence",
+      "Anxiety, depression, and low self-esteem",
+      "Automatic resilience",
+      "No emotional effects"
+    ],
+    answer: 1,
+    explanation: "Why does discrimination harm mental health? Because constant rejection, bullying, or invisibility wears down a person's sense of worth. LGBTQ+ individuals face higher rates of anxiety and depression—not because of their identity, but because of how society treats them for it."
+  },
+  { 
+    q: "Organizations supporting LGBTQ+ rights in the PH include:", 
+    choices: [
+      "Only foreign groups",
+      "Lagablab, UP Babaylan, and Galang Philippines",
+      "Only religious institutions",
+      "Only government agencies"
+    ],
+    answer: 1,
+    explanation: "Why are these organizations important? Because they advocate for SOGIE equality, provide safe spaces, and educate the public. Lagablab focuses on policy, UP Babaylan supports students, and Galang Philippines works on human rights—showing that local movements drive change."
+  },
+  { 
+    q: "The final reflection in Module 5 states that the struggle for equality is:", 
+    choices: [
+      "Only for LGBTQ+ people to handle alone",
+      "For a society that values every human being's inherent dignity",
+      "Unrelated to Filipino values",
+      "Only about legal documents"
+    ],
+    answer: 1,
+    explanation: "Why is equality everyone's concern? Because respecting SOGIE isn't just about LGBTQ+ rights—it's about recognizing the dignity of every person. When we fight for equality, we build a society where all Filipinos, regardless of who they are or who they love, can live with safety and respect."
+  }
+];
+
+// DOM Elements
+const startScreen = document.getElementById('startScreen');
+const quizForm = document.getElementById('quizForm');
+const resultScreen = document.getElementById('resultScreen');
+const quizEl = document.getElementById('quiz');
+const submitBtn = document.getElementById('submitBtn');
+const startBtn = document.getElementById('startBtn');
+const restartBtn = document.getElementById('restartBtn');
+const scoreDisplay = document.getElementById('scoreBadge');
+const scoreMessage = document.getElementById('scoreMessage');
+const resultsDetail = document.getElementById('resultsDetail');
+const progressBar = document.getElementById('progressBar');
+const questionCounter = document.getElementById('questionCounter');
+
+// Start Quiz
+startBtn.addEventListener('click', () => {
+  startScreen.classList.add('d-none');
+  quizForm.classList.remove('d-none');
+  renderQuiz();
+});
+
+// Restart Quiz
+restartBtn.addEventListener('click', () => {
+  resultScreen.classList.add('d-none');
+  startScreen.classList.remove('d-none');
+});
+
+// Render all questions
+function renderQuiz() {
+  let html = '';
+  questions.forEach((q, i) => {
+    const qNum = i + 1;
+    html += `
+      <div class="question-block">
+        <div class="question-number">Question ${qNum}</div>
+        <div class="question-text">${q.q}</div>`;
+    
+    q.choices.forEach((choice, idx) => {
+      html += `
+        <div class="form-check">
+          <input class="form-check-input" type="radio" name="q${i}" value="${idx}" id="q${i}c${idx}">
+          <label class="form-check-label" for="q${i}c${idx}">${choice}</label>
+        </div>`;
+    });
+    
+    html += '</div>';
+  });
+  quizEl.innerHTML = html;
+  updateProgress(0);
+  updateQuestionCounter(1);
+}
+
+// Update progress bar
+function updateProgress(percent) {
+  progressBar.style.width = percent + '%';
+}
+
+// Update question counter
+function updateQuestionCounter(current) {
+  questionCounter.textContent = `${current}/40`;
+}
+
+// Submit Answers
+submitBtn.addEventListener('click', () => {
+  let score = 0;
+  let resultHTML = '';
+
+  questions.forEach((q, i) => {
+    const selected = document.querySelector(`input[name="q${i}"]:checked`);
+    const userAnswer = selected ? parseInt(selected.value) : null;
+    const isCorrect = userAnswer === q.answer;
+
+    if (isCorrect) score++;
+
+    // Build result display
+    resultHTML += `
+      <div class="question-block">
+        <div class="question-number">Question ${i + 1}</div>
+        <div class="question-text">${q.q}</div>`;
+    
+    if (isCorrect) {
+      resultHTML += `<div class="correct">✓ Correct: ${q.choices[q.answer]}</div>`;
+    } else {
+      if (userAnswer !== null) {
+        resultHTML += `<div class="wrong">✗ Your answer: ${q.choices[userAnswer]}</div>`;
+      } else {
+        resultHTML += `<div class="wrong">✗ No answer selected</div>`;
+      }
+      resultHTML += `<div class="highlight-correct">✓ Correct answer: ${q.choices[q.answer]}</div>`;
+    }
+    
+    resultHTML += `<div class="explanation"><strong>💡 Why is this correct?</strong> ${q.explanation}</div>
+      </div>`;
+  });
+
+  // Show results
+  quizForm.classList.add('d-none');
+  resultScreen.classList.remove('d-none');
+  
+  // Display score with color coding
+  scoreDisplay.textContent = `You scored ${score}/40`;
+  if (score >= 35) {
+    scoreDisplay.className = 'score-display perfect-score';
+    scoreMessage.className = 'alert alert-success';
+    scoreMessage.innerHTML = `<strong>Excellent!</strong> You have a strong understanding of SOGIE concepts and LGBTQ+ rights. Keep up the great work!`;
+  } else if (score >= 25) {
+    scoreDisplay.className = 'score-display good-score';
+    scoreMessage.className = 'alert alert-warning';
+    scoreMessage.innerHTML = `<strong>Good effort!</strong> You understand the basics but review the explanations to strengthen your knowledge.`;
+  } else {
+    scoreDisplay.className = 'score-display needs-improvement';
+    scoreMessage.className = 'alert alert-danger';
+    scoreMessage.innerHTML = `<strong>Keep studying!</strong> Review the explanations carefully—understanding SOGIE is important for creating inclusive spaces.`;
+  }
+  
+  resultsDetail.innerHTML = resultHTML;
+});
+
+</script>
+</body>
+</html>
